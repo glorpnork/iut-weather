@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <title>Météo</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+
 <body>
-    <h1>Prévisions météo</h1>
+    <h1 class="text-4xl m-4">Prévisions météo</h1>
 
     <form method="GET" action="{{ route('weather.index') }}">
         <input type="text" name="city" placeholder="Ex : Lyon, Marseille..." value="{{ $city }}">
@@ -15,7 +18,7 @@
     <hr>
 
     @if($weather)
-        <h2>{{ $weather['name'] }} ({{ $weather['sys']['country'] }})</h2>
+        <h2 >{{ $weather['name'] }} ({{ $weather['sys']['country'] }})</h2>
         <p><strong>Température :</strong> {{ round($weather['main']['temp']) }} °C</p>
         <p><strong>Ressenti :</strong> {{ round($weather['main']['feels_like']) }} °C</p>
         <p><strong>Conditions :</strong> {{ ucfirst($weather['weather'][0]['description']) }}</p>

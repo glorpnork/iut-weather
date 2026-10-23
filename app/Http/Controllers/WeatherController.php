@@ -11,9 +11,9 @@ class WeatherController extends Controller
     public function index(Request $request, WeatherService $weatherService): View
     {
         $city = $request->input('city', 'Paris');
-        $weatherData = $weatherService->getWeather($city);
+        $weatherData = $weatherService->getWeatherByCity($city);
 
-        return view('accueil', [
+        return view('Accueil', [
             'city' => $city,
             'weather' => $weatherData,
         ]);
