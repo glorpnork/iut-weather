@@ -23,7 +23,7 @@
         <p><strong>Humidité :</strong> {{ $weather['main']['humidity'] }} %</p>
         <p><strong>Vent :</strong> {{ round($weather['wind']['speed'] * 3.6) }} km/h</p>
     @else
-        <p>Impossible de trouver la météo pour cette ville. Vérifie l'orthographe ou ta clé d'API.</p>
+        <p>Impossible de trouver la météo pour cette ville.</p>
     @endif
 </body>
 </html>
