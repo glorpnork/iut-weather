@@ -11,11 +11,15 @@ class WeatherController extends Controller
     public function index(Request $request, WeatherService $weatherService): View
     {
         $city = $request->input('city') ?? 'Paris';
-        $weatherData = $weatherService->getWeatherByCity($city);
+        $place = $weatherService->getCoordinates($city);
+        $weather = $place
+            ? $weatherService->getCurrentWeather($place['latitude'], $place     ['longitude'])
+            : null;
 
         return view('Accueil', [
             'city' => $city,
-            'weather' => $weatherData,
+            // Temporary: show the geocoding name until the dashboard (step 3)
+            'weather' => $weather ? [...$weather, 'name' => $place['name']] : null,
         ]);
     }
 }
