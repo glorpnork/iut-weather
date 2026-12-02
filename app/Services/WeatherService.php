@@ -20,9 +20,9 @@ class WeatherService
 
     public function getWeatherByCity(string $city): ?array
     {
-        // Mise en cache pendant 30 minutes par ville
+        // Cached for 30 minutes per city
         return Cache::remember("weather_{$city}", 1800, function () use ($city) {
-            // 1. Géocodage
+            // 1. Geocoding
             $geoResponse = Http::get("{$this->geoUrl}/direct", [
                 'q' => $city,
                 'limit' => 1,
@@ -35,7 +35,7 @@ class WeatherService
 
             $coords = $geoResponse->json()[0];
 
-            // 2. Météo
+            // 2. Weather
             $weatherResponse = Http::get("{$this->baseUrl}/weather", [
                 'lat' => $coords['lat'],
                 'lon' => $coords['lon'],
@@ -49,4 +49,3 @@ class WeatherService
     }
 }
 
-?>

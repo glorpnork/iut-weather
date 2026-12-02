@@ -245,3 +245,47 @@ La ville doit cependant rester présente dans sa liste de l'utilisateur lorsque 
 | method | GET  |
 | endpoint | `/api/v1/user/places/favorite/forecast`  |
 | query param | place  |
+
+MCP
+
+Un MCP permet de connecter et augmenter les capacités d'un harnais avec des application, web ou terminal, externes.
+
+Exemple: dans le cadre du projet Weather, cela permet aux utilisateurs de demander la météo du lendemain depuis l'application Claude / ChatGPT / Vibe ou CLI comme Claude Code / Codex / OpenCode selon les termes et conditions de votre application.
+
+    Cette partie nécessite le conteneur weather-agent ainsi que la commande task agent.
+
+    Vérifiez que vos fichiers compose.yaml & Taskfile.yml sont à jour avec ceux présents dans le dossier local/ de ce dépôt
+
+Mise en place
+
+Au sein de l'application Laravel, le package officiel laravel/mcp et doit exposer un server weather mettant à disposition les tools suivants:
+
+    PlaceForcecast: expose les prévisions météo sur plusieurs jours d'OpenWeather en JSON pour le harnais
+    PlaceWeather: expose la météo sur la journée d'OpenWeather en JSON pour le harnais
+
+Représentation
+
+    App
+        server MCP
+            PlaceForcecast
+            PlaceWeather
+
+Authentification
+
+À l'instar de l'API, le package officiel laravel/sanctum sera réutilisé pour la gestion des tokens.
+
+    Dans le cadre de ce projet, un token peux servir pour l'API & le MCP
+
+Interactions
+
+Le MCP est à utiliser via le conteneur weather-agent présent dans le Docker Compose du projet; ce conteneur met à disposition le harnais OpenCode donnant notamment accés à leur LLM Big Pickle gratuitement.
+
+# Ouvrir un terminal dans le conteneur
+task agent
+
+# Lancer OpenCode
+opencode 
+
+    D'autres harnais peuvent être utilisés pendant le développement.
+
+    Cependant, OpenCode sera le seul utilisé pour l'évaluation finale avec la configuration distribuée dans ce dépôt sous configurations/agent/opencode.jsonc/.
