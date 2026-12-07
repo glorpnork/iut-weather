@@ -16,7 +16,7 @@ enum Unit: string
         return match ($this) {
             self::Metric => '°C',
             self::Imperial => '°F',
-            self::Standard => '°K',
+            self::Standard => 'K',
         };
     }
 }
