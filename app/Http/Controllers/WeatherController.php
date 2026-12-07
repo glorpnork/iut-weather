@@ -18,7 +18,7 @@ class WeatherController extends Controller
 
         return view('Accueil', [
             'city' => $city,
-            // Temporary: show the geocoding name until the dashboard (step 3)
+            // Temporary: show the geocoding name until the dashboard 
             'weather' => $weather ? [...$weather, 'name' => $place['name']] : null,
         ]);
     }
