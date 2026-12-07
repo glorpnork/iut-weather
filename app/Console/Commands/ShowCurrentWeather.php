@@ -49,18 +49,14 @@ class ShowCurrentWeather extends Command
         }
 
         // Display it
-        $symbol = match ($unit) {
-            Unit::Metric => '°C',
-            Unit::Imperial => '°F',
-            Unit::Standard => 'K',
-        };
+        $symbol = $unit->temperatureSymbol();
 
         $this->info("{$place['name']}, {$place['country']}");
 
         $this->table(['', 'Value'], [
             ['Conditions', Str::ucfirst($weather['weather'][0]['description'])],
-            ['Temperature', round($weather['main']['temp'])." {$symbol}"],
-            ['Feels like', round($weather['main']['feels_like'])." {$symbol}"],
+            ['Temperature', (int) round($weather['main']['temp'])." {$symbol}"],
+            ['Feels like', (int) round($weather['main']['feels_like'])." {$symbol}"],
             ['Humidity', "{$weather['main']['humidity']} %"],
         ]);
 
