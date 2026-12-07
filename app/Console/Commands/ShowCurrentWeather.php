@@ -15,9 +15,9 @@ use Illuminate\Support\Str;
 #[Description('Display the current weather of a place')]
 class ShowCurrentWeather extends Command
 {
-    /**
-     * Execute the console command.
-     */
+    
+    // Execute the console command.
+
     public function handle(WeatherService $weatherService): int
     {
         // Read and check the unit option
